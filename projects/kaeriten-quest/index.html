@@ -9,6 +9,11 @@
     /* ===== 基本リセット・全体設定 ===== */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
+    html {
+      background: #1a1410;
+      color-scheme: dark;
+      scrollbar-color: #806642 #1a1410;
+    }
     body {
       font-family: system-ui, sans-serif;
       font-size: 16px;
@@ -30,6 +35,17 @@
     /* ===== 画面切り替え（SPA方式） ===== */
     .screen { display: none; flex: 1; min-height: 0; }
     .screen.active { display: flex; flex-direction: column; }
+
+    /* メニューはページ全体をスクロールし、対戦中は画面内に収める */
+    body:has(:is(#screen-start, #screen-tower, #screen-status).active) {
+      overflow: visible;
+      height: auto;
+      min-height: 100%;
+      background-attachment: fixed;
+    }
+    #app:has(:is(#screen-start, #screen-tower, #screen-status).active) {
+      height: auto;
+    }
 
     button {
       font-family: inherit;
@@ -60,7 +76,7 @@
     .btn-small { background: rgba(240, 230, 210, 0.12); font-size: 13px; padding: 6px 12px; min-height: 38px; }
 
     /* ===== タイトル画面 ===== */
-    #screen-start { align-items: center; justify-content: flex-start; gap: 12px; padding: 24px 16px; text-align: center; overflow-y: auto; }
+    #screen-start { align-items: center; justify-content: flex-start; gap: 12px; padding: 24px 16px; text-align: center; }
     .game-title {
       font-size: 38px;
       font-weight: 900;
@@ -115,7 +131,7 @@
     .tower-stat small { display: block; color: #b3a586; font-weight: normal; }
 
     /* ===== 塔メニュー画面（修行・試練・真剣勝負） ===== */
-    #screen-tower { padding: 20px 16px; overflow-y: auto; align-items: center; gap: 10px; }
+    #screen-tower { padding: 20px 16px; align-items: center; gap: 10px; }
     .tower-title { font-size: 22px; font-weight: 900; color: #e8c558; letter-spacing: 4px; margin-bottom: 2px; text-align: center; }
     .tower-sub { font-size: 13px; color: #b3a586; text-align: center; margin-bottom: 6px; }
     .mode-row {
@@ -465,7 +481,6 @@
     .dojo-hint { min-height: 48px; text-align: center; }
 
     /* ===== ステータス画面 ===== */
-    #screen-status { overflow-y: auto; }
     .status-wrap {
       display: flex;
       flex-direction: column;
